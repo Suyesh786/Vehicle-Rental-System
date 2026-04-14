@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DriveEase · Vehicle Rental System</title>
+    <meta name="description" content="Book cars, bikes, and trucks instantly with DriveEase — a modern vehicle rental management system." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Ambient background -->
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="grid-lines"></div>
+    </div>
+
+    <!-- ── Sidebar Navigation ────────────────────────────────────── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <span class="brand-name">DriveEase</span>
+      </div>
+
+      <div class="nav-section">
+        <p class="nav-label">Main</p>
+        <button class="nav-item is-active" data-tab="booking" id="navBooking" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>New Booking</span>
+        </button>
+        <button class="nav-item" data-tab="history" id="navHistory" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Bookings</span>
+          <span class="nav-badge" id="activeBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-tab="fleet" id="navFleet" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Fleet</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stats-pill">
+          <div class="stat-item">
+            <span class="stat-value" id="sidebarActiveCount">0</span>
+            <span class="stat-key">Active</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="sidebarTotalCount">0</span>
+            <span class="stat-key">Total</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Main Content ───────────────────────────────────────────── -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ======================================================= -->
+      <!-- TAB: NEW BOOKING                                         -->
+      <!-- ======================================================= -->
+      <section class="tab-panel is-active" id="tabBooking">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">New Booking</h1>
+            <p class="page-subtitle">Select a vehicle, set your rental period, and confirm.</p>
+          </div>
+          <div class="header-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Real-time pricing
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Left: Vehicle selection -->
+          <div class="booking-col">
+            <!-- Vehicle type pills -->
+            <div class="card form-card">
+              <h2 class="card-title">Choose Vehicle Type</h2>
+              <div class="type-grid" id="typeGrid">
+                <button class="type-tile is-active" data-type="car" type="button" id="tileCar">
+                  <div class="tile-icon">
+                    <img src="/car.png" alt="Car" class="tile-img" id="carImg" />
+                  </div>
+                  <div class="tile-body">
+                    <strong>Car</strong>
+                    <span>+ ₹200 service fee</span>
+                  </div>
+                  <div class="tile-check" aria-hidden="true">✓</div>
+                </button>
+                <button class="type-tile" data-type="bike" type="button" id="tileBike">
+                  <div class="tile-icon">
+                    <img src="/bike.png" alt="Bike" class="tile-img" id="bikeImg" />
+                  </div>
+                  <div class="tile-body">
+                    <strong>Bike</strong>
+                    <span>No extra fees</span>
+                  </div>
+                  <div class="tile-check" aria-hidden="true">✓</div>
+                </button>
+                <button class="type-tile" data-type="truck" type="button" id="tileTruck">
+                  <div class="tile-icon truck-icon-wrap">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#truckGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <defs><linearGradient id="truckGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
+                      <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                      <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                  </div>
+                  <div class="tile-body">
+                    <strong>Truck</strong>
+                    <span>+ ₹500 service fee</span>
+                  </div>
+                  <div class="tile-check" aria-hidden="true">✓</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vehicle selector -->
+            <div class="card form-card">
+              <h2 class="card-title">Pick a Vehicle</h2>
+              <div class="vehicle-list" id="vehicleList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Pricing panel -->
+          <div class="booking-col">
+            <div class="card price-card" id="priceCard">
+              <h2 class="card-title">Booking Details</h2>
+
+              <div class="selected-vehicle-info" id="selectedInfo">
+                <div class="info-icon" id="infoIcon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <p class="info-placeholder" id="infoPlaceholder">Select a vehicle to continue</p>
+                <div class="info-details hidden" id="infoDetails">
+                  <div class="info-name" id="infoName">—</div>
+                  <div class="info-rate" id="infoRate">₹0 / day</div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="rentInput">Rate per Day (₹)</label>
+                <input class="form-input" id="rentInput" type="number" min="0" step="10" placeholder="Auto-filled on selection" readonly />
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="daysInput">Rental Duration</label>
+                <div class="days-control">
+                  <button class="days-btn" id="daysDown" type="button" aria-label="Decrease days">−</button>
+                  <input class="form-input days-input" id="daysInput" type="number" min="1" step="1" value="1" />
+                  <button class="days-btn" id="daysUp" type="button" aria-label="Increase days">+</button>
+                </div>
+                <p class="form-hint" id="daysHint">1 day selected</p>
+              </div>
+
+              <!-- Price breakdown -->
+              <div class="price-breakdown" id="priceBreakdown">
+                <div class="breakdown-row">
+                  <span>Base cost</span>
+                  <span id="breakBase">₹0</span>
+                </div>
+                <div class="breakdown-row fee-row" id="feeRow" style="display:none">
+                  <span id="feeName">Service fee</span>
+                  <span id="breakFee">₹0</span>
+                </div>
+                <div class="breakdown-divider"></div>
+                <div class="breakdown-row total-row">
+                  <span>Total</span>
+                  <span id="breakTotal" class="total-amount">₹0</span>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="action-row">
+                <button class="btn btn-ghost" id="previewBtn" type="button">Preview</button>
+                <button class="btn btn-primary" id="confirmBtn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  Confirm Booking
+                </button>
+              </div>
+
+              <!-- Result panel -->
+              <div class="result-panel" id="resultPanel" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB: BOOKINGS HISTORY                                    -->
+      <!-- ======================================================= -->
+      <section class="tab-panel" id="tabHistory">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Booking History</h1>
+            <p class="page-subtitle">All past and active rental bookings.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="refreshBookingsBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-pill is-active" data-filter="all" type="button">All</button>
+          <button class="filter-pill" data-filter="active" type="button">Active</button>
+          <button class="filter-pill" data-filter="cancelled" type="button">Cancelled</button>
+        </div>
+
+        <div class="bookings-table-wrap">
+          <table class="bookings-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Rate/Day</th>
+                <th>Days</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr class="empty-row" id="emptyRow">
+                <td colspan="7">
+                  <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <p>No bookings yet. Create your first booking!</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB: FLEET                                               -->
+      <!-- ======================================================= -->
+      <section class="tab-panel" id="tabFleet">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Fleet Overview</h1>
+            <p class="page-subtitle">All available vehicles and their rental rates.</p>
+          </div>
+        </div>
+
+        <div class="fleet-grid" id="fleetGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Toast Notification ──────────────────────────────────── -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ── Booking Confirmation Modal ──────────────────────────── -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+      <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-icon success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="modal-title" id="modalTitle">Booking Confirmed!</h2>
+        <p class="modal-body" id="modalBody"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="modalHistoryBtn" type="button">View History</button>
+          <button class="btn btn-primary" id="modalCloseBtn" type="button">New Booking</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
