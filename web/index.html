@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome for vehicle type icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -88,9 +90,18 @@
             <div class="card form-card">
               <h2 class="card-title">Choose Vehicle Type</h2>
               <div class="type-grid" id="typeGrid">
+
+                <!-- CAR tile — Lucide-style SVG icon -->
                 <button class="type-tile is-active" data-type="car" type="button" id="tileCar">
                   <div class="tile-icon">
-                    <img src="/car.png" alt="Car" class="tile-img" id="carImg" />
+                    <div class="vehicle-icon-wrap car-icon-wrap">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l3-4h10l3 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/>
+                        <circle cx="7.5" cy="17.5" r="2.5"/>
+                        <circle cx="16.5" cy="17.5" r="2.5"/>
+                        <line x1="10" y1="17.5" x2="14" y2="17.5"/>
+                      </svg>
+                    </div>
                   </div>
                   <div class="tile-body">
                     <strong>Car</strong>
@@ -98,9 +109,20 @@
                   </div>
                   <div class="tile-check" aria-hidden="true">✓</div>
                 </button>
+
+                <!-- BIKE tile — motorcycle SVG icon -->
                 <button class="type-tile" data-type="bike" type="button" id="tileBike">
                   <div class="tile-icon">
-                    <img src="/bike.png" alt="Bike" class="tile-img" id="bikeImg" />
+                    <div class="vehicle-icon-wrap bike-icon-wrap">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="5.5" cy="17.5" r="3.5"/>
+                        <circle cx="18.5" cy="17.5" r="3.5"/>
+                        <path d="M15 6h-5l-2 5H5.5"/>
+                        <path d="M10 11l3 6.5"/>
+                        <path d="M15 6l3.5 5.5"/>
+                        <path d="M18.5 11.5H22"/>
+                      </svg>
+                    </div>
                   </div>
                   <div class="tile-body">
                     <strong>Bike</strong>
@@ -108,13 +130,19 @@
                   </div>
                   <div class="tile-check" aria-hidden="true">✓</div>
                 </button>
+
+                <!-- TRUCK tile — truck SVG icon -->
                 <button class="type-tile" data-type="truck" type="button" id="tileTruck">
-                  <div class="tile-icon truck-icon-wrap">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#truckGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <defs><linearGradient id="truckGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient></defs>
-                      <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-                      <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-                    </svg>
+                  <div class="tile-icon">
+                    <div class="vehicle-icon-wrap truck-icon-wrap">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13" rx="1"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                        <line x1="9" y1="16" x2="14" y2="16"/>
+                      </svg>
+                    </div>
                   </div>
                   <div class="tile-body">
                     <strong>Truck</strong>
@@ -122,6 +150,7 @@
                   </div>
                   <div class="tile-check" aria-hidden="true">✓</div>
                 </button>
+
               </div>
             </div>
 

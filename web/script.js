@@ -32,6 +32,22 @@ const CATALOG = {
 // Service fee per type — mirrors backend formula
 const SERVICE_FEE = { car: 200, bike: 0, truck: 500 };
 
+// Vehicle image mapping (Unsplash URLs)
+const VEHICLE_IMAGES = {
+  "Maruti Swift": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80",
+  "Hyundai Creta": "https://upload.wikimedia.org/wikipedia/commons/2/21/2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png",
+  "Toyota Innova": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80",
+  "Toyota Fortuner": "https://cdn.motor1.com/images/mgl/02EE3/s1/toyota-fortuner-gr-sport-indonesia.webp",
+  "Yamaha R15": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+  "KTM Duke 390": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Ktm_duke_390.jpg/500px-Ktm_duke_390.jpg",
+  "Apache RR 310": "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=600&q=80",
+  "Bajaj Pulsar": "https://cdn-s3.autocarindia.com/Bajaj/Pulsar-150/DSC_0803.JPG?w=640",
+  "Tata Ace": "https://cmv360.s3.ap-southeast-1.amazonaws.com/Tata_Ace_HT_Plus_48b986f4f7.webp",
+  "Mahindra Bolero": "https://images.timesdrive.in/photo/msid-151020799,thumbsize-453104/151020799.jpg",
+  "Ashok Leyland": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80",
+  "Eicher Pro": "https://truckcdn.cardekho.com/in/eicher/pro-2049/eicher-pro-2049-47454.jpg"
+};
+
 // ──────────────────────────────────────────────────────────────
 // 2. Application State
 // ──────────────────────────────────────────────────────────────
@@ -478,8 +494,6 @@ function renderFleetGrid() {
     truck: { bg: "rgba(251,191,36,0.12)", text: "#fbbf24" }
   };
 
-  const typeImages = { car: "/car.png", bike: "/bike.png", truck: null };
-
   Object.entries(CATALOG).forEach(([type, vehicles]) => {
     const colors = typeColors[type];
 
@@ -487,28 +501,32 @@ function renderFleetGrid() {
       const card = document.createElement("div");
       card.className = "fleet-card";
 
-      const imgHtml = typeImages[type]
-        ? `<img class="fleet-img" src="${typeImages[type]}" alt="${type}" />`
-        : `<svg class="fleet-truck-icon" width="60" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-             <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
-             <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-           </svg>`;
+      // Sanitize the vehicle name to ensure reliable mapping
+      const sanitizedName = v.name ? v.name.trim() : "";
+      
+      // Lookup mapped image or use fallback if undefined
+      const imageUrl = VEHICLE_IMAGES[sanitizedName] || "https://source.unsplash.com/600x400/?vehicle";
+
+      // Render image element with an onerror handler for broken URLs
+      const imgHtml = `<img class="fleet-img" src="${imageUrl}" alt="${v.name}" onerror="this.onerror=null; this.src='https://source.unsplash.com/600x400/?vehicle';" /><div class="fleet-img-gradient"></div>`;
 
       card.innerHTML = `
         <div class="fleet-img-wrap">${imgHtml}</div>
-        <div>
-          <div class="fleet-name">${v.name}</div>
-          <span class="fleet-type-badge" style="background:${colors.bg};color:${colors.text}">${v.tag}</span>
+        <div class="fleet-card-body">
+          <div class="fleet-card-header">
+            <div class="fleet-name">${v.name}</div>
+            <span class="fleet-type-badge" style="background:${colors.bg};color:${colors.text}">${v.tag}</span>
+          </div>
+          <div class="fleet-rate">
+            <strong>${formatINR(v.rent)}</strong><span class="fleet-rate-unit"> / day</span>
+            ${SERVICE_FEE[type] > 0
+              ? `<div class="fleet-service-fee">+ ${formatINR(SERVICE_FEE[type])} service fee</div>`
+              : ""}
+          </div>
+          <button class="fleet-book-btn" data-fleet-type="${type}" data-fleet-name="${v.name}" data-fleet-rent="${v.rent}" type="button">
+            Book Now
+          </button>
         </div>
-        <div class="fleet-rate">
-          <strong>${formatINR(v.rent)}</strong> / day
-          ${SERVICE_FEE[type] > 0
-            ? `<div style="font-size:0.73rem;color:var(--text-3);margin-top:3px">+ ${formatINR(SERVICE_FEE[type])} service fee</div>`
-            : ""}
-        </div>
-        <button class="btn btn-primary btn-sm" data-fleet-type="${type}" data-fleet-name="${v.name}" data-fleet-rent="${v.rent}" type="button" style="width:100%;justify-content:center">
-          Book Now
-        </button>
       `;
 
       el.fleetGrid.appendChild(card);
@@ -520,7 +538,6 @@ function renderFleetGrid() {
     btn.addEventListener("click", () => {
       const type = btn.dataset.fleetType;
       const name = btn.dataset.fleetName;
-      const rent = Number(btn.dataset.fleetRent);
 
       switchTab("booking");
       selectType(type);
